@@ -1,0 +1,81 @@
+{
+  "pools": {
+    "beh_cum.pt": {
+      "archived_pool_sha256": "0875770b3c6164ead4c0349dd75545c24b6b7cdc33ada6729515350f0ddedc22",
+      "classes": 5,
+      "dataset": "rpl_ids_beh",
+      "features": 5,
+      "folds": {
+        "0": "32560fb45ac4",
+        "1": "34e313161108",
+        "2": "03cd9c064c7b",
+        "3": "edf32a8ef3db",
+        "4": "194d892ddcff",
+        "5": "b3391f8d042c"
+      },
+      "graphs": 7030,
+      "targets": 158254
+    },
+    "beh_delta.pt": {
+      "archived_pool_sha256": "e99dbd24d9da91090f3f44b2a4b80da2828e0ad76c0266eef145b24acf2e6c62",
+      "classes": 5,
+      "dataset": "rpl_ids_beh",
+      "features": 5,
+      "folds": {
+        "0": "32560fb45ac4",
+        "1": "34e313161108",
+        "2": "03cd9c064c7b",
+        "3": "edf32a8ef3db",
+        "4": "194d892ddcff",
+        "5": "b3391f8d042c"
+      },
+      "graphs": 7030,
+      "targets": 158254
+    },
+    "radar.pt": {
+      "archived_pool_sha256": "6b98df3234a6654f7bda6e50bd8b519521ffabee2280ec32da597c2fd7801743",
+      "classes": 16,
+      "dataset": "radar",
+      "features": 8,
+      "folds": {
+        "0": "f48aa8d1c0ee",
+        "1": "623f52f35219",
+        "2": "e70d5a3331f9",
+        "3": "edb774a5a2c9",
+        "4": "c403da1df692"
+      },
+      "graphs": 25800,
+      "targets": 488165
+    },
+    "radar_preonset_filtered.pt": {
+      "archived_pool_sha256": "347206528780d06d8e25972de58993d3cda1d86e5b8ca31965be51986082a8e8",
+      "classes": 16,
+      "dataset": "radar",
+      "features": 8,
+      "folds": {
+        "0": "374bc9333212",
+        "1": "5b6236c984b6",
+        "2": "ff7f6ed133d1",
+        "3": "d112f7c3acaf",
+        "4": "c64247a98519"
+      },
+      "graphs": 22813,
+      "targets": 431486
+    },
+    "uos.pt": {
+      "archived_pool_sha256": "eb188d019f05f1e0ee2a2ceef7ceef4dbb86c984f36557afd4001758595eb75b",
+      "classes": 2,
+      "dataset": "uos",
+      "features": 13,
+      "folds": {
+        "0": "53397bdbc790",
+        "1": "f0761c789bf6",
+        "2": "54d4c6ab2d5f"
+      },
+      "graphs": 1947,
+      "targets": 36736
+    }
+  },
+  "scope": "Expected graph/target counts and level-3 split fingerprints from saved fold-seed results; fingerprints check membership, not feature/label parity",
+  "split_seed": 42
+}

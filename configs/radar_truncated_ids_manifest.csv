@@ -1,0 +1,8 @@
+trace,window,raw_truncated_token,pool_node_id,mapping_status,evidence
+Continuous_Sinkhole/105.csv,0,S,16764215,inferred_from_pool,v2 comparator used this pool-derived mapping before comparison; checkpoint does not establish independent uniqueness
+Delayed_Reply/102.csv,0,Broadc,31009521,inferred_from_pool,unique token and pool-only node in this trace-window
+Legitimate/102.csv,0,Broadc,77912330,inferred_from_pool,unique token and pool-only node in this trace-window
+Replay/104.csv,0,S,9670251,inferred_from_pool,unique token and pool-only node in this trace-window
+Selective_Forward/105.csv,0,SENSO,64191007,inferred_from_pool,unique token and pool-only node in this trace-window
+Version/103.csv,0,Br,10265569,inferred_from_pool,unique token and pool-only node in this trace-window
+Wormhole/108.csv,0,SEN,73846266,inferred_from_pool,unique token and pool-only node in this trace-window

@@ -1,0 +1,37 @@
+{
+  "source_audit_sha256": "aa8d3f91c5aab93d9bf06f370a86a434c07b51fde993c2e9b4938e011ed81d95",
+  "families": [
+    "clone_id",
+    "continuous_sinkhole",
+    "rank",
+    "sinkhole",
+    "sybil"
+  ],
+  "onset_seconds": {
+    "Clone_ID/101.csv": 614.0,
+    "Clone_ID/102.csv": 510.0,
+    "Clone_ID/103.csv": 533.0,
+    "Clone_ID/104.csv": 686.0,
+    "Clone_ID/105.csv": 575.0,
+    "Continuous_Sinkhole/101.csv": 635.0,
+    "Continuous_Sinkhole/102.csv": 649.0,
+    "Continuous_Sinkhole/103.csv": 537.0,
+    "Continuous_Sinkhole/104.csv": 686.0,
+    "Continuous_Sinkhole/105.csv": 527.0,
+    "Rank/101.csv": 636.0,
+    "Rank/102.csv": 603.0,
+    "Rank/103.csv": 697.0,
+    "Rank/104.csv": 557.0,
+    "Rank/105.csv": 676.0,
+    "Sinkhole/101.csv": 598.0,
+    "Sinkhole/102.csv": 507.0,
+    "Sinkhole/103.csv": 611.0,
+    "Sinkhole/104.csv": 586.0,
+    "Sinkhole/105.csv": 688.0,
+    "Sybil/101.csv": 514.0,
+    "Sybil/102.csv": 558.0,
+    "Sybil/103.csv": 590.0,
+    "Sybil/104.csv": 584.0,
+    "Sybil/105.csv": 625.0
+  }
+}

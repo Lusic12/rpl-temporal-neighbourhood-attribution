@@ -1,0 +1,8 @@
+# Install a PyTorch build for your CPU/CUDA platform first; see README.md.
+numpy>=2.0,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+xgboost>=3.0,<4
+lightgbm>=4.0,<5
+psutil>=6,<8
