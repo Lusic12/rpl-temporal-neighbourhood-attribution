@@ -1,5 +1,7 @@
 # RPL Temporal–Neighbourhood Attribution
 
+**Project Page:** https://lusic12.github.io/rpl-temporal-neighbourhood-attribution/
+
 This folder contains the code used to study current node state (`C`), own history (`H`), and one-hop neighbourhood information (`N`) under held-out RPL network groups. It is a self-contained **code folder**: copy its contents to the root of a new repository or archive it as supplementary code. Raw datasets, generated pools, model weights, predictions, and server paths are excluded.
 
 The evaluated target is one node in one time window. The main RPL-IDS-Beh representation uses causal per-window counter deltas. RADAR and UOS-IOTSH retain their documented primary representations. The code includes tree features, graph baselines, LocalDeviationNet, held-out and source-matched temporal splits, rewiring controls, frozen evaluation, and gateway profiling.

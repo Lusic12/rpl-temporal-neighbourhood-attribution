@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditing Provenance, Counter Representation, and Temporal–Neighbourhood Attribution in RPL Intrusion Detection under Deployment Shift</title>
+  <meta name="description" content="Official project page for Auditing Provenance, Counter Representation, and Temporal–Neighbourhood Attribution in RPL Intrusion Detection under Deployment Shift.">
+  <meta property="og:title" content="RPL Temporal–Neighbourhood Attribution under Deployment Shift">
+  <meta property="og:description" content="Benchmark provenance audits, causal counter representations, and controlled temporal/1-hop attribution across 14 held-out RPL topology groups.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lusic12.github.io/rpl-temporal-neighbourhood-attribution/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B4F72;
+      --navy-deep: #12354D;
+      --teal: #148F77;
+      --amber: #C87D20;
+      --red: #B03A2E;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --rank1: #D6E8DF;
+      --rank2: #DEEAF6;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 420px at 50% -120px, rgba(27, 79, 114, 0.09), transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Mini Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy-deep);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 4px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 32px;
+      text-align: center;
+    }
+
+    .venue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #EBF3F9;
+      border: 1px solid #C6DCEF;
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+
+    .venue-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    h1.paper-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: #0F172A;
+      max-width: 940px;
+      margin: 0 auto 22px;
+    }
+
+    .authors {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 880px;
+      margin: 0 auto 12px;
+      line-height: 1.7;
+    }
+
+    .author-item {
+      display: inline-block;
+      margin: 0 7px;
+      white-space: nowrap;
+    }
+
+    .authors sup {
+      font-size: 0.72em;
+      color: var(--navy);
+      font-weight: 600;
+      margin-left: 1px;
+    }
+
+    .affiliations {
+      font-size: 0.84rem;
+      color: var(--muted);
+      max-width: 880px;
+      margin: 0 auto 8px;
+      line-height: 1.55;
+    }
+
+    .affil-item {
+      display: inline-block;
+      margin: 0 8px;
+    }
+
+    .author-notes {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--navy);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #FFFFFF;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Highlights */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--navy);
+    }
+
+    .kpi-card:nth-child(2) { border-top-color: var(--teal); }
+    .kpi-card:nth-child(3) { border-top-color: var(--amber); }
+    .kpi-card:nth-child(4) { border-top-color: #6C3483; }
+
+    .kpi-val {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Sections & Cards */
+    section {
+      padding: 26px 0 18px;
+      scroll-margin-top: 58px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #0F172A;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0;
+      max-width: 820px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .abstract-text {
+      font-size: 0.99rem;
+      color: var(--ink);
+      margin: 0;
+      text-align: justify;
+    }
+
+    /* Figure cards */
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 18px;
+    }
+
+    .figure-frame {
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #EEF2F6;
+      cursor: zoom-in;
+      text-align: center;
+    }
+
+    .figure-frame img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 12px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .figure-caption strong {
+      color: var(--ink);
+    }
+
+    /* Audit Grid */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .audit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audit-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-radar { background: #EBF3F9; color: var(--navy-deep); }
+    .tag-beh { background: #E6F5F1; color: #0E6251; }
+    .tag-uos { background: #FDF3E4; color: #8C5E22; }
+
+    .audit-card h3 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+      color: #0F172A;
+    }
+
+    .audit-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.52;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #FAFCFF;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .group-row td {
+      background: #F8FAFC;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+    }
+
+    .rank-1 {
+      background: var(--rank1) !important;
+      font-weight: 700;
+      color: #0F3D2E;
+    }
+
+    .rank-2 {
+      background: var(--rank2) !important;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .table-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .legend-chips {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Code blocks */
+    .code-box {
+      position: relative;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      border: 1px solid #1E293B;
+    }
+
+    .code-box pre {
+      margin: 0;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .takeaway-banner {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 11px;
+      background: #EEF5FA;
+      border-left: 4px solid var(--navy);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.84);
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 94vw;
+      max-height: 90vh;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      cursor: default;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-cap {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 900px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .audit-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">RPL Attribution &amp; Audit</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#provenance">Provenance Audit</a>
+        <a href="#framework">Framework</a>
+        <a href="#results">Results</a>
+        <a href="#ablations">Ablations &amp; Footprint</a>
+        <a href="#reproduce">Code &amp; Replay</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <header class="hero">
+      <div class="venue-badge">
+        <span class="venue-dot"></span>
+        Preprint submitted to Elsevier
+      </div>
+
+      <h1 class="paper-title">
+        Auditing Provenance, Counter Representation, and Temporal–Neighbourhood Attribution in RPL Intrusion Detection under Deployment Shift
+      </h1>
+
+      <div class="authors">
+        <span class="author-item">Anh-Minh Phan<sup>1,2,*</sup></span>
+        <span class="author-item">Cuong-Thinh Nguyen<sup>3,*</sup></span>
+        <span class="author-item">Duy Khang Dong<sup>4</sup></span>
+        <span class="author-item">Phuong-Hien T. Nguyen<sup>4</sup></span>
+        <span class="author-item">Minh Quan Quach<sup>5</sup></span>
+        <span class="author-item">Thi-Mai-Trang Nguyen<sup>6</sup></span>
+        <span class="author-item">Mai Thanh Thai<sup>1,7</sup></span>
+        <span class="author-item">Que Son Vo<sup>4,†</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span class="affil-item"><sup>1</sup> VinUni-Illinois Smart Health Center, VinUniversity, Hanoi, Vietnam</span>
+        <span class="affil-item"><sup>2</sup> Center for Environmental Intelligence, VinUniversity, Hanoi, Vietnam</span>
+        <span class="affil-item"><sup>3</sup> University of Ulsan, Ulsan, Republic of Korea</span>
+        <span class="affil-item"><sup>4</sup> Ho Chi Minh City University of Technology (HCMUT), VNU-HCM, Vietnam</span>
+        <span class="affil-item"><sup>5</sup> University of Science, VNU-HCM, Ho Chi Minh City, Vietnam</span>
+        <span class="affil-item"><sup>6</sup> L2TI, Université Sorbonne Paris Nord, Villetaneuse, France</span>
+        <span class="affil-item"><sup>7</sup> College of Engineering and Computer Science, VinUniversity, Hanoi, Vietnam</span>
+      </div>
+
+      <div class="author-notes">
+        <sup>*</sup>Equal contribution. &nbsp;&nbsp; <sup>†</sup>Corresponding author.
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Lusic12/rpl-temporal-neighbourhood-attribution" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub Repository
+        </a>
+        <a class="btn" href="https://github.com/Lusic12/rpl-temporal-neighbourhood-attribution/blob/main/docs/DATA.md" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          Data Reconstruction Guide
+        </a>
+        <a class="btn" href="https://github.com/Lusic12/rpl-temporal-neighbourhood-attribution/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Provenance &amp; Replay Manifest
+        </a>
+        <a class="btn" href="#bibtex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+          Cite / BibTeX
+        </a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">14 Groups</div>
+          <div class="kpi-label">Verified held-out topology folds across RADAR (5), RPL-IDS-Beh (6 recovered), and UOS-IOTSH (3), with 683 archived replay jobs.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">+0.082 / +0.033</div>
+          <div class="kpi-label">XGBoost Macro-F1 gain from 1-hop neighbour summaries (N|C) on RADAR (5/5 folds) and RPL-IDS-Beh per-window deltas (6/6 folds).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0.459 → 0.588</div>
+          <div class="kpi-label">Matched-CPU XGBoost C+H+N jump (+0.128) from switching cumulative counters to causal per-window deltas, rescuing cooja50-2 (0.185 → 0.444).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~132× Smaller</div>
+          <div class="kpi-label">LocalDeviationNet checkpoint (140.6 KiB) vs. XGBoost C+H+N (18.17 MiB) on cooja16-1, trading storage against tabular delta accuracy.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract & Teaser -->
+    <section id="abstract">
+      <div class="section-head">
+        <div class="section-eyebrow">Overview</div>
+        <h2>Abstract</h2>
+      </div>
+      <div class="card">
+        <p class="abstract-text">
+          RPL intrusion-detection studies often change temporal horizons, relational inputs, and model families together, making it difficult to identify which information improves transfer. We audit three public RPL benchmarks and evaluate current node state (<em>C</em>), own history (<em>H</em>), and one-hop neighbourhood context (<em>N</em>) under verified held-out topology groups. Raw-trace checks recover six hidden RPL-IDS-Beh source topologies, identify a capture-clock shortcut in UOS-IOTSH, and expose layout, scale, and attacker-placement constraints. On RADAR, adding neighbour summaries to XGBoost improves Macro-F1 by +0.082, while graph models (LDN and one-hop GraphSAGE) lead overall (0.527–0.554 versus 0.471 for XGBoost <em>C+H+N</em>). With causal per-window counter deltas as the primary RPL-IDS-Beh representation, adding history and neighbours to current state yields +0.045 and +0.033, respectively, across all six topologies; XGBoost <em>C+H+N</em> reaches 0.588 Macro-F1 versus 0.515 for LocalDeviationNet (LDN), showing that model-family rankings depend on the benchmark and representation. Retrained rewiring confirms an observed-link gain beyond ambient window context for trees and graph models. A matched-CPU cumulative-counter diagnostic reveals a collapsed 50-node fold. The observed negative history–neighbour interaction was weaker with per-window deltas (−0.009 versus −0.029 with cumulative counters), and matched-CPU XGBoost <em>C+H+N</em> Macro-F1 increased from 0.459 to 0.588. The results locate transfer gains in verified data provenance, counter representation, and accessible one-hop context, while showing that specialised attention and selective recurrence are not consistently necessary.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-frame" onclick="openLightbox(this)">
+          <img src="assets/figures/fig_problem_overview.png" alt="Conceptual setting of RPL node-window intrusion detection under deployment shift">
+        </div>
+        <div class="figure-caption">
+          <strong>Figure 1 — Conceptual setting under deployment shift.</strong> Top: an IoT DODAG <em>G=(V,E)</em> connecting normal and compromised nodes via parent–child and alternative radio links. Bottom: the three evaluation regimes examined—(a) node-window classification from current state <em>C</em>, (b) causal temporal history <em>H</em>, and (c) zero-shot transfer across disjoint held-out layout and source groups (<em>G</em><sub>train</sub> → <em>G</em><sub>test</sub>).
+        </div>
+      </div>
+    </section>
+
+    <!-- Provenance Audit -->
+    <section id="provenance">
+      <div class="section-head">
+        <div class="section-eyebrow">RQ1 · Benchmark Provenance</div>
+        <h2>Auditing Public RPL Intrusion-Detection Benchmarks</h2>
+        <p class="section-lead">
+          Raw-trace reconstruction across 251 primary runs uncovers hidden source topologies, cumulative-counter resets, capture-clock leakage, and distinct target-labelling semantics.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th class="num">Runs</th>
+              <th class="num">Windows</th>
+              <th>Holdout &amp; Provenance Audit</th>
+              <th>Target Semantics</th>
+              <th>Monitoring Setup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>RADAR</strong></td>
+              <td class="num">80</td>
+              <td class="num">24,000</td>
+              <td>5 layout IDs (101–105); Jaccard 1.00 within layout</td>
+              <td>Attacker identity (4 families) / packet-touch involvement (11 families)</td>
+              <td>Passive radio links (DIO/DAO)</td>
+            </tr>
+            <tr>
+              <td><strong>RPL-IDS-Beh</strong></td>
+              <td class="num">95</td>
+              <td class="num">7,030</td>
+              <td>6 recovered source topologies; 95/95 matched to Cooja logs</td>
+              <td>Per-node attack class (5 classes: Normal, VNA, DRA, DISA, SFA)</td>
+              <td>On-mote counters + parent links</td>
+            </tr>
+            <tr>
+              <td><strong>UOS-IOTSH</strong></td>
+              <td class="num">76</td>
+              <td class="num">1,947</td>
+              <td>3 layouts; capture-clock feature <code>interval_mean</code> removed</td>
+              <td>IPv6 address packet-touch involvement (Sinkhole vs. Normal)</td>
+              <td>IPv6 packet capture</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        RADAR counts cover the 80 primary traces (453,982 node–window targets; 6 extra traces remain strictly outside training/selection). RPL-IDS-Beh covers 158,254 node–window targets across 8–49 nodes per window; UOS-IOTSH covers 36,736 address–window targets across 25–50 observed IPv6 addresses. Macro-F1 is interpreted strictly within each dataset because target semantics differ.
+      </div>
+
+      <div class="audit-grid">
+        <div class="audit-card">
+          <span class="audit-tag tag-radar">RADAR · Layout &amp; Pre-Onset</span>
+          <h3>Identical layouts &amp; coupled attacker placement</h3>
+          <p>Pre-onset link extraction confirms Jaccard 1.00 within numeric file IDs, with 63/65 primary-family traces placing the attacker one hop from the sink. Removing 2,987 wholly pre-onset windows (17,469 positive targets) preserves the neighbour-over-history ranking (N|C = +0.079 vs. H|C = −0.011).</p>
+        </div>
+        <div class="audit-card">
+          <span class="audit-tag tag-beh">RPL-IDS-Beh · De-permutation &amp; Deltas</span>
+          <h3>99.53% cumulative sent-control counters</h3>
+          <p>Reversing row permutation and matching raw Cooja logs recovers all 95 runs and six topologies (<code>cooja10-1/2</code>, <code>cooja16-1/2</code>, <code>cooja50-1/2</code>). Because DIS/DIO/DAO counters increase monotonically in 99.53% of steps, our primary benchmark converts them into causal per-window deltas.</p>
+        </div>
+        <div class="audit-card">
+          <span class="audit-tag tag-uos">UOS-IOTSH · Capture-Clock Shortcut</span>
+          <h3>Removing <code>interval_mean</code> closes shortcut</h3>
+          <p>In 74 of 76 capture files, <code>interval_mean</code> encodes the capture wall-clock. Retaining it artificially inflates stateless XGBoost <em>C</em> from 0.560 to 0.709 while increasing cross-layout variance; dropping it isolates true traffic behaviour without harming L=8 temporal models (0.735–0.747).</p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-frame" onclick="openLightbox(this)">
+          <img src="assets/figures/fig_jaccard.png" alt="Pairwise Jaccard similarity of pre-onset DIO and DAO link sets in RADAR">
+        </div>
+        <div class="figure-caption">
+          <strong>Figure 2 — RADAR topology provenance check.</strong> Pairwise Jaccard similarity across the 80 primary traces during their first 500 s (pre-onset), ordered by file identifier: (A) legitimate traffic and 13 attack families; (B) <code>blackhole</code> and <code>selective_forward</code>. Dark diagonal blocks (Jaccard 1.00) verify that file identifiers correspond to fixed network layouts within two families.
+        </div>
+      </div>
+    </section>
+
+    <!-- Attribution Framework -->
+    <section id="framework">
+      <div class="section-head">
+        <div class="section-eyebrow">Methodology</div>
+        <h2>Controlled 2×2 Information Attribution &amp; Rewiring</h2>
+        <p class="section-lead">
+          Rather than confounding model architecture with feature access, we isolate <em>C</em>, <em>H</em>, and <em>N</em> inside shared tabular evaluators on identical splits, paired with a diagnostic neural probe (LocalDeviationNet) and degree-preserving link rewiring.
+        </p>
+      </div>
+
+      <div class="figure-card" style="margin-top: 0;">
+        <div class="figure-frame" onclick="openLightbox(this)">
+          <img src="assets/figures/fig_attribution_framework.png" alt="Controlled 2x2 temporal and neighbourhood information attribution framework">
+        </div>
+        <div class="figure-caption">
+          <strong>Figure 3 — Controlled 2×2 attribution framework.</strong> Target node <em>v</em> at window <em>t</em> is evaluated under four strictly aligned observation sets—<em>M</em><sub>00</sub> (<em>C</em>), <em>M</em><sub>10</sub> (<em>C+H</em>), <em>M</em><sub>01</sub> (<em>C+N</em>), and <em>M</em><sub>11</sub> (<em>C+H+N</em>)—yielding marginal gains Δ<sub>H</sub><sup>(0)</sup>, Δ<sub>N</sub><sup>(0)</sup> and interaction contrast <em>I</em><sub>HN</sub> across matched splits and seeds.
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Explorer -->
+    <section id="results">
+      <div class="section-head">
+        <div class="section-eyebrow">RQ2 &amp; RQ3 · Empirical Findings</div>
+        <h2>Interactive Results Explorer</h2>
+        <p class="section-lead">
+          Switch across the main held-out comparison, 2×2 factorial contrasts, retrained rewiring controls, and the cumulative-vs.-delta representation diagnosis.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('tab-core', this)">Core Held-Out Macro-F1 (Table 4)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-factorial', this)">2×2 Factorial Contrasts (Table 3)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-rewire', this)">Observed vs. Rewired Links (Table 6)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-delta', this)">Delta &amp; 50-Node Scale Shift (Table 7)</button>
+      </div>
+
+      <!-- Tab 1: Core Held-Out -->
+      <div id="tab-core" class="tab-panel active">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <strong>Held-out Macro-F1 across datasets &amp; representations</strong>
+            <span class="legend-chips">
+              <span>Column rank:</span>
+              <span class="chip" style="background:var(--rank1); color:#0F3D2E;">1st</span>
+              <span class="chip" style="background:var(--rank2); color:var(--navy-deep);">2nd</span>
+            </span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>Information access / reach</th>
+                  <th class="num">RADAR (5×3)</th>
+                  <th class="num">Beh delta (6×3)</th>
+                  <th class="num">Beh cum.<sup>†</sup> (6×3)</th>
+                  <th class="num">UOS-IOTSH (3×3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="6">Tabular C/H/N factorial (XGBoost)</td></tr>
+                <tr>
+                  <td>XGBoost: <em>C</em> (<em>L</em>=1)</td>
+                  <td>Current own (<em>L</em>=1)</td>
+                  <td class="num">0.373 ± 0.072</td>
+                  <td class="num">0.518 ± 0.103</td>
+                  <td class="num">0.369 ± 0.119</td>
+                  <td class="num">0.560 ± 0.093</td>
+                </tr>
+                <tr>
+                  <td>XGBoost: <em>C+H</em> (<em>L</em>=8)</td>
+                  <td>Own lags (<em>L</em>=8)</td>
+                  <td class="num">0.362 ± 0.072</td>
+                  <td class="num rank-2">0.563 ± 0.123</td>
+                  <td class="num">0.434 ± 0.132</td>
+                  <td class="num rank-2"><em>0.746</em> ± 0.154</td>
+                </tr>
+                <tr>
+                  <td>XGBoost: <em>C+N</em> (<em>L</em>=1)</td>
+                  <td>Current + 1-hop curr.</td>
+                  <td class="num">0.454 ± 0.102</td>
+                  <td class="num">0.551 ± 0.109</td>
+                  <td class="num">0.423 ± 0.142</td>
+                  <td class="num">0.577 ± 0.111</td>
+                </tr>
+                <tr>
+                  <td>XGBoost: <em>C+H+N</em> (<em>L</em>=8)</td>
+                  <td>Own <em>L</em>=8 + 1-hop curr.</td>
+                  <td class="num"><em>0.471</em> ± 0.075</td>
+                  <td class="num rank-1"><strong><em>0.588</em></strong> ± 0.124</td>
+                  <td class="num"><em>0.458</em> ± 0.147</td>
+                  <td class="num">0.739 ± 0.154</td>
+                </tr>
+                <tr class="group-row"><td colspan="6">Non-graph, standard GNN, and radius-matched baselines</td></tr>
+                <tr>
+                  <td>MLP (<em>L</em>=1)</td>
+                  <td>Current own (<em>L</em>=1)</td>
+                  <td class="num">0.368 ± 0.047</td>
+                  <td class="num">0.501 ± 0.090</td>
+                  <td class="num">0.368 ± 0.108</td>
+                  <td class="num">0.573 ± 0.098</td>
+                </tr>
+                <tr>
+                  <td>GRU (<em>L</em>=8)</td>
+                  <td>Own recurrent (<em>L</em>=8)</td>
+                  <td class="num">0.376 ± 0.045</td>
+                  <td class="num">0.486 ± 0.121</td>
+                  <td class="num">0.438 ± 0.117</td>
+                  <td class="num rank-2">0.746 ± 0.165</td>
+                </tr>
+                <tr>
+                  <td>GATv2 2-hop (<em>L</em>=1)</td>
+                  <td>2-hop curr. (<em>L</em>=1)</td>
+                  <td class="num">0.464 ± 0.061</td>
+                  <td class="num">0.418 ± 0.101</td>
+                  <td class="num">0.355 ± 0.086</td>
+                  <td class="num">0.609 ± 0.134</td>
+                </tr>
+                <tr>
+                  <td>GraphSAGE 2-hop (<em>L</em>=8)</td>
+                  <td>2-hop lags (<em>L</em>=8)</td>
+                  <td class="num">0.476 ± 0.016</td>
+                  <td class="num">0.462 ± 0.137</td>
+                  <td class="num">0.453 ± 0.122</td>
+                  <td class="num">0.742 ± 0.173</td>
+                </tr>
+                <tr>
+                  <td>GraphSAGE 1-hop (<em>L</em>=8)</td>
+                  <td>1-hop lags (<em>L</em>=8)</td>
+                  <td class="num">0.527 ± 0.042</td>
+                  <td class="num">0.468 ± 0.137</td>
+                  <td class="num">0.453 ± 0.117</td>
+                  <td class="num">0.739 ± 0.167</td>
+                </tr>
+                <tr class="group-row"><td colspan="6">Reference detector: LocalDeviationNet (LDN)</td></tr>
+                <tr>
+                  <td>LDN: no edges (<em>L</em>=8)</td>
+                  <td>Own selective (<em>L</em>=8)</td>
+                  <td class="num">0.392 ± 0.040</td>
+                  <td class="num">0.490 ± 0.125</td>
+                  <td class="num rank-2">0.460 ± 0.122</td>
+                  <td class="num rank-1"><strong>0.747</strong> ± 0.165</td>
+                </tr>
+                <tr>
+                  <td>LDN: edges (<em>L</em>=1)</td>
+                  <td>1-hop curr. (<em>L</em>=1)</td>
+                  <td class="num rank-1"><strong>0.554</strong> ± 0.021</td>
+                  <td class="num">0.528 ± 0.095</td>
+                  <td class="num">0.443 ± 0.101</td>
+                  <td class="num">0.599 ± 0.131</td>
+                </tr>
+                <tr>
+                  <td>LDN: edges (<em>L</em>=8)</td>
+                  <td>1-hop enc. hist. (<em>L</em>=8)</td>
+                  <td class="num rank-2">0.543 ± 0.045</td>
+                  <td class="num">0.515 ± 0.127</td>
+                  <td class="num rank-1"><strong>0.505</strong> ± 0.110</td>
+                  <td class="num">0.735 ± 0.152</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Mean ± sample SD across held-out topology means (3 optimiser seeds per fold). <sup>†</sup>Released cumulative counters are diagnostic (original GPU XGBoost <em>C+H+N</em> 0.458 vs. 0.459 matched CPU). On primary RPL-IDS-Beh per-window deltas, Macro-F1-stopped XGBoost reaches 0.592 and LightGBM 0.589.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-frame" onclick="openLightbox(this)">
+            <img src="assets/figures/fig_main_attribution.png" alt="Held-out Macro-F1 bar chart and per-topology scatter across RADAR, RPL-IDS-Beh, and UOS-IOTSH">
+          </div>
+          <div class="figure-caption">
+            <strong>Figure 4 — Information attribution across benchmarks.</strong> Group-averaged held-out Macro-F1 (bars) and individual topology seed means (dots). RPL-IDS-Beh bars show the primary per-window-delta representation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Factorial Contrasts -->
+      <div id="tab-factorial" class="tab-panel">
+        <div class="card">
+          <strong>Within-tree 2×2 factorial contrasts in Macro-F1 (paired fold differences)</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Family</th>
+                  <th class="num">Δ<sub>H</sub><sup>(0)</sup> (H | C)</th>
+                  <th class="num">Δ<sub>N</sub><sup>(0)</sup> (N | C)</th>
+                  <th class="num">Δ<sub>H</sub><sup>(N)</sup> (H | C,N)</th>
+                  <th class="num">Δ<sub>N</sub><sup>(H)</sup> (N | C,H)</th>
+                  <th class="num">Interaction I<sub>HN</sub></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RADAR</td>
+                  <td>XGBoost</td>
+                  <td class="num">−0.011 ± 0.066 (3/5)</td>
+                  <td class="num"><strong>+0.082 ± 0.064 (5/5)</strong></td>
+                  <td class="num">+0.016 ± 0.029 (3/5)</td>
+                  <td class="num">+0.109 ± 0.048 (5/5)</td>
+                  <td class="num">+0.027 ± 0.076 (3/5)</td>
+                </tr>
+                <tr>
+                  <td>RADAR</td>
+                  <td>LightGBM</td>
+                  <td class="num">−0.014 ± 0.060 (3/5)</td>
+                  <td class="num">+0.075 ± 0.060 (5/5)</td>
+                  <td class="num">+0.010 ± 0.022 (3/5)</td>
+                  <td class="num">+0.099 ± 0.045 (5/5)</td>
+                  <td class="num">+0.023 ± 0.059 (3/5)</td>
+                </tr>
+                <tr>
+                  <td>RPL-IDS-Beh (delta)</td>
+                  <td>XGBoost</td>
+                  <td class="num"><strong>+0.045 ± 0.026 (6/6)</strong></td>
+                  <td class="num"><strong>+0.033 ± 0.020 (6/6)</strong></td>
+                  <td class="num">+0.037 ± 0.023 (6/6)</td>
+                  <td class="num">+0.025 ± 0.013 (6/6)</td>
+                  <td class="num">−0.009 ± 0.009 (1/6)</td>
+                </tr>
+                <tr>
+                  <td>RPL-IDS-Beh (delta)</td>
+                  <td>LightGBM</td>
+                  <td class="num">+0.046 ± 0.026 (6/6)</td>
+                  <td class="num">+0.033 ± 0.018 (6/6)</td>
+                  <td class="num">+0.036 ± 0.019 (6/6)</td>
+                  <td class="num">+0.023 ± 0.011 (6/6)</td>
+                  <td class="num">−0.010 ± 0.010 (2/6)</td>
+                </tr>
+                <tr>
+                  <td>RPL-IDS-Beh (cum.)</td>
+                  <td>XGBoost</td>
+                  <td class="num">+0.063 ± 0.046 (5/6)</td>
+                  <td class="num">+0.055 ± 0.038 (5/6)</td>
+                  <td class="num">+0.034 ± 0.030 (5/6)</td>
+                  <td class="num">+0.027 ± 0.023 (5/6)</td>
+                  <td class="num">−0.029 ± 0.020 (0/6)</td>
+                </tr>
+                <tr>
+                  <td>RPL-IDS-Beh (cum.)</td>
+                  <td>LightGBM</td>
+                  <td class="num">+0.067 ± 0.044 (5/6)</td>
+                  <td class="num">+0.057 ± 0.038 (5/6)</td>
+                  <td class="num">+0.037 ± 0.031 (5/6)</td>
+                  <td class="num">+0.026 ± 0.025 (5/6)</td>
+                  <td class="num">−0.031 ± 0.016 (0/6)</td>
+                </tr>
+                <tr>
+                  <td>UOS-IOTSH</td>
+                  <td>XGBoost</td>
+                  <td class="num"><strong>+0.186 ± 0.062 (3/3)</strong></td>
+                  <td class="num">+0.017 ± 0.019 (2/3)</td>
+                  <td class="num">+0.162 ± 0.043 (3/3)</td>
+                  <td class="num">−0.007 ± 0.007 (0/3)</td>
+                  <td class="num">−0.024 ± 0.022 (0/3)</td>
+                </tr>
+                <tr>
+                  <td>UOS-IOTSH</td>
+                  <td>LightGBM</td>
+                  <td class="num">+0.186 ± 0.063 (3/3)</td>
+                  <td class="num">+0.019 ± 0.019 (2/3)</td>
+                  <td class="num">+0.164 ± 0.040 (3/3)</td>
+                  <td class="num">−0.003 ± 0.007 (2/3)</td>
+                  <td class="num">−0.022 ± 0.024 (1/3)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Parentheses show positive folds out of total. Both XGBoost and LightGBM show identical qualitative attribution patterns: 1-hop context dominates RADAR, both <em>H</em> and <em>N</em> improve every topology on primary RPL-IDS-Beh deltas (exact sign-flip <em>p</em> = 0.03125), and cumulative counters drive a stronger sub-additive interaction <em>I</em><sub>HN</sub> = −0.029 (0/6 positive).
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 3: Rewiring -->
+      <div id="tab-rewire" class="tab-panel">
+        <div class="card">
+          <strong>Observed vs. degree-preserving rewired links on primary RPL-IDS-Beh per-window deltas</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th class="num">Observed Links</th>
+                  <th class="num">Rewired Null</th>
+                  <th class="num">Paired Δ (Obs − Rew)</th>
+                  <th class="num">Exact 2-sided <em>p</em></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XGBoost <em>C+H+N</em> (<em>L</em>=8)</td>
+                  <td class="num">0.588 ± 0.124</td>
+                  <td class="num">0.563 ± 0.124</td>
+                  <td class="num rank-1">+0.024 ± 0.013 (6/6)</td>
+                  <td class="num">0.03125</td>
+                </tr>
+                <tr>
+                  <td>GraphSAGE 2-hop (<em>L</em>=8)</td>
+                  <td class="num">0.462 ± 0.137</td>
+                  <td class="num">0.443 ± 0.134</td>
+                  <td class="num">+0.019 ± 0.009 (6/6)</td>
+                  <td class="num">0.03125</td>
+                </tr>
+                <tr>
+                  <td>LDN edges (<em>L</em>=1)</td>
+                  <td class="num">0.528 ± 0.095</td>
+                  <td class="num">0.488 ± 0.108</td>
+                  <td class="num">+0.040 ± 0.021 (6/6)</td>
+                  <td class="num">0.03125</td>
+                </tr>
+                <tr>
+                  <td>LDN edges (<em>L</em>=8)</td>
+                  <td class="num">0.515 ± 0.127</td>
+                  <td class="num">0.490 ± 0.135</td>
+                  <td class="num">+0.026 ± 0.022 (5/6)</td>
+                  <td class="num">0.06250</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="takeaway-banner">
+            <strong>Real links carry signal beyond ambient window context:</strong> On RADAR, true observed links retain <strong>69%</strong> of the total relational gain for XGBoost (+0.075 out of +0.109; 5/5 folds) and <strong>54%</strong> for 2-hop GraphSAGE (+0.053 out of +0.098; 5/5 folds) relative to degree-preserving rewired graphs. On cumulative RPL-IDS-Beh, observed links account for <strong>96%</strong> of XGBoost's relational gain (+0.023 out of +0.024).
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Delta & 50-Node -->
+      <div id="tab-delta" class="tab-panel">
+        <div class="two-col">
+          <div class="card">
+            <strong>Panel A · 50-node validation-swap scale control (<em>L</em>=8)</strong>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th class="num">cooja50-2 Orig.</th>
+                    <th class="num">cooja50-2 Swap</th>
+                    <th class="num">Excluded → Included</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>XGBoost (mlogloss)</td>
+                    <td class="num">0.185</td>
+                    <td class="num">0.422</td>
+                    <td class="num">0.196 → <strong>0.417</strong></td>
+                  </tr>
+                  <tr>
+                    <td>XGBoost (Macro-F1)</td>
+                    <td class="num">0.261</td>
+                    <td class="num">0.419</td>
+                    <td class="num">0.249 → 0.415</td>
+                  </tr>
+                  <tr>
+                    <td>GraphSAGE 2-hop</td>
+                    <td class="num">0.243</td>
+                    <td class="num">0.391</td>
+                    <td class="num">0.255 → 0.391</td>
+                  </tr>
+                  <tr>
+                    <td>LDN edges</td>
+                    <td class="num">0.306</td>
+                    <td class="num">0.431</td>
+                    <td class="num">0.303 → <strong>0.442</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Including at least one 50-node graph in training more than doubles cumulative XGBoost on cooja50-2.</p>
+          </div>
+
+          <div class="card">
+            <strong>Panel B · Cumulative counters vs. per-window deltas</strong>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Configuration</th>
+                    <th class="num">Cumulative</th>
+                    <th class="num">Delta</th>
+                    <th class="num">Δ (50-2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>XGBoost (mlogloss, CPU)</td>
+                    <td class="num">0.459 ± 0.148</td>
+                    <td class="num">0.588 ± 0.124</td>
+                    <td class="num rank-1">+0.128 (0.444)</td>
+                  </tr>
+                  <tr>
+                    <td>XGBoost (Macro-F1)</td>
+                    <td class="num">0.473 ± 0.120</td>
+                    <td class="num rank-1"><strong>0.592</strong> ± 0.122</td>
+                    <td class="num">+0.119 (0.445)</td>
+                  </tr>
+                  <tr>
+                    <td>LightGBM</td>
+                    <td class="num">0.465 ± 0.151</td>
+                    <td class="num rank-2">0.589 ± 0.123</td>
+                    <td class="num">+0.123 (0.437)</td>
+                  </tr>
+                  <tr>
+                    <td>GraphSAGE 1-hop</td>
+                    <td class="num">0.453 ± 0.117</td>
+                    <td class="num">0.468 ± 0.137</td>
+                    <td class="num">+0.015 (0.218)</td>
+                  </tr>
+                  <tr>
+                    <td>LDN edges</td>
+                    <td class="num rank-1">0.505 ± 0.110</td>
+                    <td class="num">0.515 ± 0.127</td>
+                    <td class="num">+0.010 (0.282)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Switching to causal deltas shifts XGBoost by +0.128—more than the gap between model families—and eliminates the cumulative cooja50-2 collapse.</p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-frame" onclick="openLightbox(this)">
+            <img src="assets/figures/fig_main_transfer_rewire.png" alt="Matched continuation versus zero-shot held-out transfer across RADAR and RPL-IDS-Beh">
+          </div>
+          <div class="figure-caption">
+            <strong>Figure 5 — Continuation vs. held-out transfer on identical late-window targets.</strong> Open squares show source-matched chronological continuation; filled circles show zero-shot held-out transfer (RPL-IDS-Beh uses per-window deltas). Transfer deficits are concentrated in the 50-node regime (shaded region).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablations & Footprint -->
+    <section id="ablations">
+      <div class="section-head">
+        <div class="section-eyebrow">Architecture &amp; Deployment</div>
+        <h2>Component Ablations &amp; Detector-Side Footprint</h2>
+        <p class="section-lead">
+          Selective recurrence and learned edge attention are not uniquely necessary once 1-hop summaries are available, while compact neural checkpoints and tree boosters trade off memory footprint against accuracy.
+        </p>
+      </div>
+
+      <div class="figure-card" style="margin-top: 0;">
+        <div class="figure-frame" onclick="openLightbox(this)">
+          <img src="assets/figures/fig_ablation_forest.png" alt="Forest plot of LocalDeviationNet ablations and XGBoost summary-channel controls">
+        </div>
+        <div class="figure-caption">
+          <strong>Figure 6 — LDN switches and XGBoost neighbour-channel controls.</strong> Paired fold differences (Δ<sub>ref</sub> Macro-F1 ± SD) on RADAR and RPL-IDS-Beh. Replacing LDN's selective recurrence with a standard GRU or disabling endpoint differencing, count channel, or sigmoid gating changes performance negligibly, whereas XGBoost requires neighbour feature statistics rather than node degree alone.
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-frame" onclick="openLightbox(this)">
+          <img src="assets/figures/fig_main_resource_pareto.png" alt="Accuracy vs checkpoint size Pareto plot and single-thread CPU inference latency">
+        </div>
+        <div class="figure-caption">
+          <strong>Figure 7 — Accuracy–footprint trade-off and CPU latency.</strong> Single-thread Intel Xeon Gold 6138 measurements on prepared inputs. (A) LDN achieves an ≈132× smaller serialised checkpoint (140.6 KiB) than XGBoost <em>C+H+N</em> (18.17 MiB) on <code>cooja16-1</code> (90–358× across all six delta folds), while Compact XGBoost trims booster size into the 1–2 MiB range. (B) Median and p95 latency per window across small and 50-node graphs.
+        </div>
+      </div>
+
+      <div class="takeaway-banner">
+        <strong>Operational binary attack detection (source-validation 5%-FAR target):</strong> On primary RPL-IDS-Beh per-window deltas, XGBoost <em>C+H+N</em> reaches <strong>0.839 AUROC</strong> (binary F1 0.617, mean test FAR 5.4%), ahead of LDN edges (<strong>0.797 AUROC</strong>, F1 0.536, FAR 6.1%) and 2-hop GraphSAGE (<strong>0.783 AUROC</strong>, F1 0.480, FAR 6.2%).
+      </div>
+    </section>
+
+    <!-- Reproducibility -->
+    <section id="reproduce">
+      <div class="section-head">
+        <div class="section-eyebrow">Code &amp; Replay</div>
+        <h2>Reproducing Pools, Protocol Checks &amp; Jobs</h2>
+        <p class="section-lead">
+          The release repository bundles raw-to-pool reconstruction rules, causal delta builders, 25 held-out split-fingerprint checks, and 683 portable CLI job specifications.
+        </p>
+      </div>
+
+      <div class="code-box">
+        <button class="copy-btn" type="button" onclick="copyText('code-quickstart', this)">Copy</button>
+        <pre id="code-quickstart">git clone https://github.com/Lusic12/rpl-temporal-neighbourhood-attribution.git
+cd rpl-temporal-neighbourhood-attribution
+
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+# Install PyTorch matching your CPU/CUDA platform, then:
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+python -m unittest discover -s tests -t . -q
+
+# Verify all 25 held-out split fingerprints after building data/pools/ (see docs/DATA.md):
+python scripts/check_protocol.py --out results/protocol_check.json
+
+# Preview or replay recorded revision jobs:
+python scripts/run_jobs.py --stage v12_table7
+python scripts/run_jobs.py --match b_xgb_chn_rewired_delta --max-jobs 1 --execute</pre>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex">
+      <div class="section-head">
+        <div class="section-eyebrow">Citation</div>
+        <h2>BibTeX</h2>
+      </div>
+      <div class="code-box">
+        <button class="copy-btn" type="button" onclick="copyText('code-bibtex', this)">Copy</button>
+        <pre id="code-bibtex">@article{phan2026rpl_attribution,
+  title   = {Auditing Provenance, Counter Representation, and Temporal--Neighbourhood Attribution in RPL Intrusion Detection under Deployment Shift},
+  author  = {Phan, Anh-Minh and Nguyen, Cuong-Thinh and Dong, Duy Khang and Nguyen, Phuong-Hien T. and Quach, Minh Quan and Nguyen, Thi-Mai-Trang and Thai, Mai Thanh and Vo, Que Son},
+  journal = {Preprint submitted to Elsevier},
+  year    = {2026},
+  url     = {https://lusic12.github.io/rpl-temporal-neighbourhood-attribution/}
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Code &amp; reproducibility manifests: <a href="https://github.com/Lusic12/rpl-temporal-neighbourhood-attribution" target="_blank" rel="noopener">github.com/Lusic12/rpl-temporal-neighbourhood-attribution</a>
+      </div>
+      <div style="margin-top:4px;">
+        Click any figure to inspect full resolution.
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function (el) {
+        el.classList.remove('active');
+        el.setAttribute('aria-selected', 'false');
+      });
+      var target = document.getElementById(panelId);
+      if (target) target.classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    function copyText(elementId, btn) {
+      var el = document.getElementById(elementId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(function () {
+        var prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      });
+    }
+
+    function openLightbox(frameEl) {
+      var img = frameEl.querySelector('img');
+      if (!img) return;
+      var card = frameEl.closest('.figure-card');
+      var cap = card ? card.querySelector('.figure-caption') : null;
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox-cap').innerHTML = cap ? cap.innerHTML : '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target === document.getElementById('lightbox')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
