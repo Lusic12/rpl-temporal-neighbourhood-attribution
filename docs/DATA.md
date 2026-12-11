@@ -8,6 +8,8 @@ Obtain the **pinned** releases used in the experiments from the dataset owners:
 | RPL-IDS-Beh | [source repository at commit `52d92963`](https://github.com/HUNSR/RPL-IDS-Behavior-Dataset/tree/52d92963ec1d24fdb5fcee2007f75281ceb10b6c) | `99a21dda43aa66392951f3add11c8ff695254f806f4ec5185758f6f706e8c458` for `RPL-IDS-Beh.csv` |
 | UOS-IOTSH | [source repository at commit `d9f940f`](https://github.com/UOSIOTSH2024/UOS_IOTSH_2024-Dataset/tree/d9f940f59882955a6ee743cd48d1c131c569b957) | `44460eb53931174909b82feb1d6d37b38cb0ef3514a84eb6907d0342ef064d63` for the RAR |
 
+When reporting results, cite the original publications: [RADAR / DETONAR](https://doi.org/10.1109/TNSM.2021.3075496), [RPL-IDS-Beh](https://doi.org/10.22266/ijies2025.0630.11), and [UOS-IOTSH](https://doi.org/10.1016/j.dib.2024.110650). The UOS-IOTSH dataset also has a [separate Zenodo record](https://doi.org/10.5281/zenodo.11276107).
+
 Verify the **archive bytes** before extraction. A source site may wrap an archive in a confirmation page, and a matching filename is insufficient. The source repositories must be credited in any redistributed study; the original datasets are not bundled here.
 
 The RADAR extracted root contains scenario folders with `Packet_Trace_1500s/*.csv`; the UOS root contains its capture CSV tree. For RPL-IDS-Beh, extract the same pinned repository and pass `python-analysis/dataset` as the topology log root. The builder requires these logs to recover six source topology groups; the CSV alone is insufficient for that grouping.

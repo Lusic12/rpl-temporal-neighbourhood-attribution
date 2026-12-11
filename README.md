@@ -6,6 +6,18 @@ This folder contains the code used to study current node state (`C`), own histor
 
 The evaluated target is one node in one time window. The main RPL-IDS-Beh representation uses causal per-window counter deltas. RADAR and UOS-IOTSH retain their documented primary representations. The code includes tree features, graph baselines, LocalDeviationNet, held-out and source-matched temporal splits, rewiring controls, frozen evaluation, and gateway profiling.
 
+## Original datasets and citations
+
+Download the original archives from their creators; this repository does not redistribute them. If you use this benchmark, cite the original dataset publications as well as this study:
+
+| Dataset | Original publication | Original data |
+|---|---|---|
+| RADAR | [Agiollo et al., *DETONAR* (2021)](https://doi.org/10.1109/TNSM.2021.3075496) | [RADAR project and download](https://spritz.math.unipd.it/projects/detonar/) |
+| RPL-IDS-Beh | [Nassrullah and Alisa (2025)](https://doi.org/10.22266/ijies2025.0630.11) | [Source repository, pinned commit `52d92963`](https://github.com/HUNSR/RPL-IDS-Behavior-Dataset/tree/52d92963ec1d24fdb5fcee2007f75281ceb10b6c) |
+| UOS-IOTSH | [Alchikh Omar et al. (2024)](https://doi.org/10.1016/j.dib.2024.110650) | [Dataset record](https://doi.org/10.5281/zenodo.11276107); [source repository, pinned commit `d9f940f`](https://github.com/UOSIOTSH2024/UOS_IOTSH_2024-Dataset/tree/d9f940f59882955a6ee743cd48d1c131c569b957) |
+
+The exact archive checksums, raw-to-pool commands, and held-out split checks are in [docs/DATA.md](docs/DATA.md).
+
 ## Install
 
 Use Python 3.11. Create and activate a virtual environment, then install the PyTorch build appropriate for your CPU/CUDA platform using the [official PyTorch selector](https://pytorch.org/get-started/locally/). Finish with:
