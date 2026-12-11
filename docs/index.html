@@ -740,7 +740,7 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-val">14 Groups</div>
-          <div class="kpi-label">Verified held-out topology folds across RADAR (5), RPL-IDS-Beh (6 recovered), and UOS-IOTSH (3), with 683 archived replay jobs.</div>
+          <div class="kpi-label">Verified held-out topology folds across RADAR (5), RPL-IDS-Beh (6 source topologies; 95/95 runs mapped), and UOS-IOTSH (3), with 683 archived replay jobs.</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">+0.082 / +0.033</div>
@@ -765,7 +765,7 @@
       </div>
       <div class="card">
         <p class="abstract-text">
-          RPL intrusion-detection studies often change temporal horizons, relational inputs, and model families together, making it difficult to identify which information improves transfer. We audit three public RPL benchmarks and evaluate current node state (<em>C</em>), own history (<em>H</em>), and one-hop neighbourhood context (<em>N</em>) under verified held-out topology groups. Raw-trace checks recover six hidden RPL-IDS-Beh source topologies, identify a capture-clock shortcut in UOS-IOTSH, and expose layout, scale, and attacker-placement constraints. On RADAR, adding neighbour summaries to XGBoost improves Macro-F1 by +0.082, while graph models (LDN and one-hop GraphSAGE) lead overall (0.527–0.554 versus 0.471 for XGBoost <em>C+H+N</em>). With causal per-window counter deltas as the primary RPL-IDS-Beh representation, adding history and neighbours to current state yields +0.045 and +0.033, respectively, across all six topologies; XGBoost <em>C+H+N</em> reaches 0.588 Macro-F1 versus 0.515 for LocalDeviationNet (LDN), showing that model-family rankings depend on the benchmark and representation. Retrained rewiring confirms an observed-link gain beyond ambient window context for trees and graph models. A matched-CPU cumulative-counter diagnostic reveals a collapsed 50-node fold. The observed negative history–neighbour interaction was weaker with per-window deltas (−0.009 versus −0.029 with cumulative counters), and matched-CPU XGBoost <em>C+H+N</em> Macro-F1 increased from 0.459 to 0.588. The results locate transfer gains in verified data provenance, counter representation, and accessible one-hop context, while showing that specialised attention and selective recurrence are not consistently necessary.
+          Securing resource-constrained Internet of Things (IoT) networks running the Routing Protocol for Low-Power and Lossy Networks (RPL) requires intrusion detection systems that generalise reliably to unseen topologies. However, existing RPL intrusion-detection studies typically vary temporal horizons, relational inputs, counter representations, and model families together, making it unclear which information genuinely drives cross-topology transfer and which gains reflect benchmark artefacts. We address this gap by auditing three public RPL benchmarks (RADAR, RPL-IDS-Beh, and UOS-IOTSH) at the raw-trace level and attributing transfer across current node state (<em>C</em>), own history (<em>H</em>), and one-hop neighbourhood context (<em>N</em>) under verified held-out topology groups. Our audit recovers the provenance mapping of all 95 RPL-IDS-Beh runs to their six source topologies, removes a capture-clock shortcut in UOS-IOTSH, and exposes coupled layout, scale, and labelling constraints. Controlled evaluations reveal that model rankings depend strongly on benchmark structure and counter representation: on RADAR, neighbour summaries raise XGBoost Macro-F1 by +0.082 while graph models—LocalDeviationNet (LDN) and one-hop GraphSAGE—lead overall (0.527–0.554 versus 0.471); on RPL-IDS-Beh using causal per-window counter deltas, history (+0.045) and neighbours (+0.033) lift XGBoost <em>C+H+N</em> to 0.588 versus 0.515 for LDN, with retrained rewiring confirming observed-link gains beyond ambient window context. Overall, transfer relies primarily on verified provenance, causal counter representation, and accessible one-hop context rather than specialised attention or selective recurrence. By separating benchmark validity from model complexity, this study establishes a reproducible foundation for building lightweight, deployment-ready RPL detectors and more reliable IoT security evaluations.
         </p>
       </div>
 
@@ -785,7 +785,7 @@
         <div class="section-eyebrow">RQ1 · Benchmark Provenance</div>
         <h2>Auditing Public RPL Intrusion-Detection Benchmarks</h2>
         <p class="section-lead">
-          Raw-trace reconstruction across 251 primary runs uncovers hidden source topologies, cumulative-counter resets, capture-clock leakage, and distinct target-labelling semantics.
+          Raw-trace reconstruction across 251 primary runs recovers the provenance mapping of all 95 RPL-IDS-Beh runs to their six source topologies, identifies cumulative-counter resets and capture-clock leakage, and documents distinct target-labelling semantics.
         </p>
       </div>
 
@@ -814,7 +814,7 @@
               <td><strong>RPL-IDS-Beh</strong></td>
               <td class="num">95</td>
               <td class="num">7,030</td>
-              <td>6 recovered source topologies; 95/95 matched to Cooja logs</td>
+              <td>95/95 runs mapped to 6 source topologies via Cooja logs</td>
               <td>Per-node attack class (5 classes: Normal, VNA, DRA, DISA, SFA)</td>
               <td>On-mote counters + parent links</td>
             </tr>
@@ -848,7 +848,7 @@
         <div class="audit-card">
           <span class="audit-tag tag-beh">RPL-IDS-Beh · De-permutation &amp; Deltas</span>
           <h3>99.53% cumulative sent-control counters</h3>
-          <p>Reversing row permutation and matching raw Cooja logs recovers all 95 runs and six topologies (<code>cooja10-1/2</code>, <code>cooja16-1/2</code>, <code>cooja50-1/2</code>). Because DIS/DIO/DAO counters increase monotonically in 99.53% of steps, our primary benchmark converts them into causal per-window deltas.</p>
+          <p>Reversing row permutation and matching raw Cooja logs recovers the provenance mapping of all 95 runs to their six source topologies (<code>cooja10-1/2</code>, <code>cooja16-1/2</code>, <code>cooja50-1/2</code>). Because DIS/DIO/DAO counters increase monotonically in 99.53% of steps, our primary benchmark converts them into causal per-window deltas.</p>
         </div>
         <div class="audit-card">
           <span class="audit-tag tag-uos">UOS-IOTSH · Capture-Clock Shortcut</span>
